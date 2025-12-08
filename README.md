@@ -13,7 +13,7 @@
 
 *Semantic Caching | Generative UI | LLM Evaluation | Plugin Architecture*
 
-[Demo](#quick-start) | [Architecture](#architecture) | [API Docs](docs/api.md) | [ADRs](docs/context.md)
+[Demo](#demo) | [Architecture](#architecture) | [API Docs](docs/api.md) | [ADRs](docs/context.md)
 
 </div>
 
