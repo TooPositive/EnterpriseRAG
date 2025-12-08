@@ -74,6 +74,30 @@ Automated quality assurance with three metrics:
 
 ---
 
+## Demo
+
+### Generative UI: Charts
+Ask for data visualization and the AI automatically renders interactive charts with data from your documents.
+
+![Chart Demo](docs/images/demo-chart.png)
+
+### Generative UI: KPI Cards
+Request metrics and get beautifully styled cards with auto-detected icons and color schemes.
+
+![KPI Cards Demo](docs/images/demo-kpi-cards.png)
+
+### Enterprise Citations
+Every response includes expandable source citations with relevance scoring and document hierarchy.
+
+![Sources Demo](docs/images/demo-sources.png)
+
+### Operations Dashboard
+Monitor cache performance, cost savings, and system metrics in real-time.
+
+![Dashboard Demo](docs/images/demo-dashboard.png)
+
+---
+
 ## Architecture
 
 ```
