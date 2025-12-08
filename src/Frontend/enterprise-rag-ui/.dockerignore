@@ -1,0 +1,18 @@
+# Dependencies (installed in Docker)
+node_modules/
+
+# Build outputs
+dist/
+.angular/
+
+# IDE and local files
+.vscode/
+.idea/
+*.local
+
+# Test outputs
+coverage/
+
+# OS files
+.DS_Store
+Thumbs.db

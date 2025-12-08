@@ -1,0 +1,60 @@
+# Claude Code
+.claude/
+docs2/
+
+# .NET
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+*.user
+*.userosscache
+*.suo
+*.cache
+*.log
+*.vspscc
+*.vssscc
+.vs/
+*.nupkg
+project.lock.json
+.nuget/
+
+# Node/Angular
+node_modules/
+dist/
+.angular/
+.npm/
+*.tsbuildinfo
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+.env.*.local
+*.local.json
+appsettings.Development.json
+docker-compose.override.yml
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Test results
+TestResults/
+coverage/
+
+# Data (keep structure, ignore content)
+data/documents/*
+!data/documents/.gitkeep

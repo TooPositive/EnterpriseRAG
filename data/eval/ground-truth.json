@@ -1,0 +1,127 @@
+{
+  "version": "2.0",
+  "description": "Ground truth Q&A pairs for evaluating RAG retrieval accuracy against Nexus Technologies demo documents",
+  "created": "2024-12-07",
+  "items": [
+    {
+      "questionId": "Q001",
+      "question": "How many days of PTO do employees with 5 years of service receive?",
+      "expectedAnswer": "Employees with 3-5 years of service receive 20 days (160 hours) of PTO annually.",
+      "sourceDocuments": ["employee-handbook.md"],
+      "difficulty": "easy",
+      "category": "hr-policy"
+    },
+    {
+      "questionId": "Q002",
+      "question": "What is the company's 401(k) matching policy?",
+      "expectedAnswer": "Nexus Technologies provides 100% match on the first 4% of salary and 50% match on the next 2% of salary. The vesting schedule is 3-year graded vesting at 33% per year.",
+      "sourceDocuments": ["employee-handbook.md"],
+      "difficulty": "medium",
+      "category": "benefits"
+    },
+    {
+      "questionId": "Q003",
+      "question": "What is the monthly price for NexusAI Platform Professional tier?",
+      "expectedAnswer": "The NexusAI Platform Professional tier costs $7,499 per month, includes up to 100 users, 500,000 API calls per month, and phone plus email support with 24-hour response time.",
+      "sourceDocuments": ["product-catalog.md"],
+      "difficulty": "easy",
+      "category": "pricing"
+    },
+    {
+      "questionId": "Q004",
+      "question": "What are the password requirements according to the security policy?",
+      "expectedAnswer": "Passwords must be at least 14 characters long, contain at least 3 of the following: uppercase letters, lowercase letters, numbers, and special characters. Passwords expire every 90 days and cannot be reused for the last 12 cycles. Accounts lock after 5 failed attempts for 30 minutes.",
+      "sourceDocuments": ["security-policy.md"],
+      "difficulty": "medium",
+      "category": "security"
+    },
+    {
+      "questionId": "Q005",
+      "question": "What was the total revenue for Q4 2024?",
+      "expectedAnswer": "Q4 2024 total revenue was $12.8 million, representing a 34% year-over-year increase and 18% quarter-over-quarter growth. This exceeded the Q4 target of $11.5 million by 11.3%.",
+      "sourceDocuments": ["sales-q4-report.md"],
+      "difficulty": "easy",
+      "category": "sales"
+    },
+    {
+      "questionId": "Q006",
+      "question": "What is the response time SLA for Severity 1 issues on the Premium support plan?",
+      "expectedAnswer": "For Severity 1 critical issues on the Premium support plan, the response time SLA is 1 hour. For comparison, Standard plan is 4 hours and Mission Critical plan is 15 minutes.",
+      "sourceDocuments": ["customer-support-guide.md"],
+      "difficulty": "medium",
+      "category": "support"
+    },
+    {
+      "questionId": "Q007",
+      "question": "How many days of remote work are employees allowed per week?",
+      "expectedAnswer": "Employees may work remotely up to 3 days per week after completing their 90-day probationary period. Remote work requests must be submitted through the HR portal at least 48 hours in advance.",
+      "sourceDocuments": ["employee-handbook.md"],
+      "difficulty": "easy",
+      "category": "hr-policy"
+    },
+    {
+      "questionId": "Q008",
+      "question": "Which product had the highest year-over-year growth in Q4 2024?",
+      "expectedAnswer": "NexusRAG had the highest year-over-year growth at 62%, generating $3.2 million in revenue (25% of total). This growth was driven by increased demand for enterprise AI document processing following the launch of the multi-language support feature in September.",
+      "sourceDocuments": ["sales-q4-report.md"],
+      "difficulty": "medium",
+      "category": "sales"
+    },
+    {
+      "questionId": "Q009",
+      "question": "What MFA methods are approved for company systems?",
+      "expectedAnswer": "Approved MFA methods are: 1) Hardware security keys (YubiKey) which is the preferred method, 2) Authenticator apps (Microsoft Authenticator, Google Authenticator), and 3) SMS codes which should only be used when other methods are unavailable.",
+      "sourceDocuments": ["security-policy.md"],
+      "difficulty": "medium",
+      "category": "security"
+    },
+    {
+      "questionId": "Q010",
+      "question": "What is the pricing for NexusRAG per million tokens processed?",
+      "expectedAnswer": "NexusRAG costs $8.50 per million tokens processed. The base license is $5,000/month, embeddings cost $0.10 per million generated, document storage is $2.50/month per GB, and additional vector DB nodes cost $500/month each.",
+      "sourceDocuments": ["product-catalog.md"],
+      "difficulty": "medium",
+      "category": "pricing"
+    },
+    {
+      "questionId": "Q011",
+      "question": "Who was the top performing sales rep in Q4 2024 and how much did they book?",
+      "expectedAnswer": "J. Martinez from the Enterprise West team was the top performing sales rep in Q4 2024, booking $1,645,000 and achieving 165% quota attainment.",
+      "sourceDocuments": ["sales-q4-report.md"],
+      "difficulty": "medium",
+      "category": "sales"
+    },
+    {
+      "questionId": "Q012",
+      "question": "How do I report a lost or stolen company device?",
+      "expectedAnswer": "Report lost or stolen devices immediately to IT Security at security@nexustech.com or call the 24/7 Security Hotline at (512) 555-9999. Devices will be remotely wiped within 2 hours of the report.",
+      "sourceDocuments": ["security-policy.md"],
+      "difficulty": "easy",
+      "category": "security"
+    },
+    {
+      "questionId": "Q013",
+      "question": "What is the professional development budget for employees?",
+      "expectedAnswer": "Each employee receives an annual professional development budget of $2,500 for conferences, seminars, online courses, certifications, books, learning materials, and professional association memberships. Requests over $1,000 require manager approval, and unused funds do not carry over.",
+      "sourceDocuments": ["employee-handbook.md"],
+      "difficulty": "easy",
+      "category": "benefits"
+    },
+    {
+      "questionId": "Q014",
+      "question": "What are the support hours for the Americas region?",
+      "expectedAnswer": "Americas Support business hours are 6:00 AM to 8:00 PM Central Time, Monday through Friday. 24/7 support remains available during holidays for Premium and Mission Critical customers.",
+      "sourceDocuments": ["customer-support-guide.md"],
+      "difficulty": "easy",
+      "category": "support"
+    },
+    {
+      "questionId": "Q015",
+      "question": "What volume discount is available for annual commitments of $250,000 or more?",
+      "expectedAnswer": "For annual commitments of $250,000 to $499,999, customers receive a 15% discount. For $500,000 or more, the discount is 20%. Additionally, multi-year agreements receive an extra 5% discount per year committed, up to 3 years.",
+      "sourceDocuments": ["product-catalog.md"],
+      "difficulty": "medium",
+      "category": "pricing"
+    }
+  ]
+}

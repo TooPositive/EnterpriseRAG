@@ -1,0 +1,79 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: enterprise-rag-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-rag}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-rag_dev_123}
+      POSTGRES_DB: ${POSTGRES_DB:-enterprise_rag}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/init-pgvector.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-rag} -d ${POSTGRES_DB:-enterprise_rag}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: enterprise-rag-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: ./src/Backend
+      dockerfile: EnterpriseRAG.Api/Dockerfile
+    container_name: enterprise-rag-api
+    ports:
+      - "5001:8080"
+    environment:
+      # All config comes directly from .env file (uses .NET __ convention)
+      # No mapping needed - just pass through
+      - ASPNETCORE_ENVIRONMENT=Development
+      - AzureAI__Endpoint=${AzureAI__Endpoint}
+      - AzureAI__ApiKey=${AzureAI__ApiKey}
+      - AzureAI__ChatDeploymentName=${AzureAI__ChatDeploymentName}
+      - AzureAI__EmbeddingDeploymentName=${AzureAI__EmbeddingDeploymentName}
+      - Cache__SimilarityThreshold=${Cache__SimilarityThreshold:-0.95}
+      - Cache__DefaultExpiry=${Cache__DefaultExpiry:-1.00:00:00}
+      - Cache__Enabled=${Cache__Enabled:-true}
+      - Evaluation__PassThreshold=${Evaluation__PassThreshold:-0.7}
+      # Docker-specific connection strings (override localhost with container names)
+      - ConnectionStrings__Postgres=Host=postgres;Database=${POSTGRES_DB:-enterprise_rag};Username=${POSTGRES_USER:-rag};Password=${POSTGRES_PASSWORD:-rag_dev_123}
+      - ConnectionStrings__Redis=redis:6379
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  ui:
+    build:
+      context: ./src/Frontend/enterprise-rag-ui
+      dockerfile: Dockerfile
+    container_name: enterprise-rag-ui
+    ports:
+      - "4200:80"
+    environment:
+      - API_URL=http://api:8080
+    depends_on:
+      - api
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  default:
+    name: enterprise-rag-network

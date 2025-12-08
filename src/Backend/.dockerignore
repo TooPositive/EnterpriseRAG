@@ -1,0 +1,25 @@
+# Build outputs
+**/bin/
+**/obj/
+**/out/
+
+# IDE and local files
+**/.vs/
+**/.vscode/
+**/.idea/
+*.user
+*.suo
+
+# Test results
+**/TestResults/
+**/coverage/
+
+# NuGet packages (restored in Docker)
+**/packages/
+
+# Debug files
+*.pdb
+
+# OS files
+.DS_Store
+Thumbs.db
